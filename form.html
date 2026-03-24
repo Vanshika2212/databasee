@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Submitted</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>✅ Registration Successful</h1>
+
+<?php
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $name = htmlspecialchars($_POST["name"]);
+    $age = htmlspecialchars($_POST["age"]);
+    $gender = htmlspecialchars($_POST["gender"]);
+    $department = htmlspecialchars($_POST["department"]);
+    $symptoms = htmlspecialchars($_POST["symptoms"]);
+    $contact = htmlspecialchars($_POST["contact"]);
+    $date = htmlspecialchars($_POST["date"]);
+
+    echo "<p><strong>Patient Name:</strong> $name</p>";
+    echo "<p><strong>Age:</strong> $age</p>";
+    echo "<p><strong>Gender:</strong> $gender</p>";
+    echo "<p><strong>Department:</strong> $department</p>";
+    echo "<p><strong>Symptoms:</strong> $symptoms</p>";
+    echo "<p><strong>Contact:</strong> $contact</p>";
+    echo "<p><strong>Appointment Date:</strong> $date</p>";
+
+    // --- Optional: Save to MySQL database ---
+    /*
+    $conn = new mysqli("localhost", "root", "", "hospital_db");
+
+    if ($conn->connect_error) {
+        die("Database connection failed: " . $conn->connect_error);
+    }
+
+    $sql = "INSERT INTO patients (name, age, gender, department, symptoms, contact, appointment_date)
+            VALUES ('$name', '$age', '$gender', '$department', '$symptoms', '$contact', '$date')";
+
+    if ($conn->query($sql) === TRUE) {
+        echo "<p style='color:green;'>Patient data saved successfully!</p>";
+    } else {
+        echo "<p style='color:red;'>Error: " . $conn->error . "</p>";
+    }
+
+    $conn->close();
+    */
+} else {
+    echo "<p>No form data submitted.</p>";
+}
+?>
+<br>
+<a href="index.php">← Go Back to Form</a>
+</body>
+</html>

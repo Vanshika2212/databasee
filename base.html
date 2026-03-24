@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JAVA Practical Submission</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #0b0b0b;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 30px 100px;
+      position: absolute;
+      width: 100%;
+      top: 0;
+      left: 0;
+      z-index: 10;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 400;
+      transition: color 0.5s;
+    }
+
+    .nav-links a:hover {
+      color: #ff4d4d;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      margin-left: 40px;
+    }
+
+    .login {
+      color: #ff4d4d;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    /* Hero Section with New Background */
+    .hero {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      height: 100vh;
+      background: linear-gradient(135deg, #1b1b2f 0%, #2c2c54 40%, #4e4376 100%);
+      padding: 0 100px;
+      overflow: hidden;
+    }
+
+    /* Glow Animation */
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      top: -50%;
+      left: -50%;
+      background: radial-gradient(circle at 70% 40%, rgba(255, 77, 77, 0.25), transparent 70%);
+      animation: pulse 6s ease-in-out infinite alternate;
+      filter: blur(90px);
+      z-index: 1;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 0.5; }
+      100% { transform: scale(1.1); opacity: 0.8; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 650px;
+    }
+
+    .hero-content h1 {
+      font-size: 4rem;
+      line-height: 1.2;
+      font-weight: 700;
+      margin-bottom: 25px;
+      color: #ffffff;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      color: #e0e0e0;
+      font-weight: 300;
+    }
+
+    @media (max-width: 900px) {
+      .navbar {
+        padding: 20px 40px;
+      }
+      .hero {
+        padding: 0 40px;
+      }
+      .hero-content h1 {
+        font-size: 2.8rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <nav class="nav-links">
+      <a href="frame.html">Programs</a>
+      <a href="index.html">Home</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="#" class="login">Log In</a>
+    </div>
+  </header>
+    
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>JAVA PRACTICAL <br>submitted to :- Mr. Chetan Gupta</h1>
+      <p>NAME :- Vanshika <br>ROLL NO. :- 4099/23 <br>CLASS :- BCA 3rd</p>
+    </div>
+  </section>
+</body>
+</html>
